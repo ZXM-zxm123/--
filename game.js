@@ -223,12 +223,33 @@ class Game {
     
     switch (type) {
       case 'shuffle':
-        const unmatchedCards = this.state.cards.filter(c => !c.isMatched);
+        const matchedCards = [];
+        const unmatchedCards = [];
+        this.state.cards.forEach(c => {
+          if (c.isMatched) {
+            matchedCards.push(c);
+          } else {
+            unmatchedCards.push(c);
+          }
+        });
+        
+        if (unmatchedCards.length % 2 !== 0) {
+          break;
+        }
+        
         const shuffledUnmatched = this.shuffleCards(unmatchedCards);
-        let unmatchedIndex = 0;
-        this.state.cards = this.state.cards.map(c => 
-          c.isMatched ? c : shuffledUnmatched[unmatchedIndex++]
-        );
+        
+        const newCards = [];
+        let shuffledIndex = 0;
+        this.state.cards.forEach((originalCard, index) => {
+          if (originalCard.isMatched) {
+            newCards.push(originalCard);
+          } else {
+            newCards.push(shuffledUnmatched[shuffledIndex++]);
+          }
+        });
+        
+        this.state.cards = newCards;
         break;
         
       case 'vision':
