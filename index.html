@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>疯狂配对游戏</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="header-content">
+        <h1>疯狂配对</h1>
+        <div class="theme-selector">
+          <button class="theme-btn forest" data-theme="forest">森林</button>
+          <button class="theme-btn ocean" data-theme="ocean">海洋</button>
+          <button class="theme-btn space" data-theme="space">太空</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="game-info">
+      <div class="info-item">
+        <span class="label">关卡</span>
+        <span class="value" id="level">1</span>
+      </div>
+      <div class="info-item">
+        <span class="label">分数</span>
+        <span class="value" id="score">0</span>
+      </div>
+      <div class="info-item">
+        <span class="label">时间</span>
+        <span class="value timer" id="time">60</span>
+      </div>
+      <div class="info-item">
+        <span class="label">步数</span>
+        <span class="value" id="moves">0</span>
+      </div>
+      <div class="info-item combo">
+        <span class="label">连击</span>
+        <span class="value" id="combo">0</span>
+      </div>
+    </div>
+
+    <div class="power-ups">
+      <button class="power-up-btn" id="shuffle-btn" title="洗牌">
+        <span class="icon">🔀</span>
+        <span class="count" id="shuffle-count">3</span>
+      </button>
+      <button class="power-up-btn" id="vision-btn" title="透视">
+        <span class="icon">👁️</span>
+        <span class="count" id="vision-count">2</span>
+      </button>
+      <button class="power-up-btn" id="time-btn" title="额外时间">
+        <span class="icon">⏱️</span>
+        <span class="count" id="time-count">2</span>
+      </button>
+    </div>
+
+    <div class="game-board" id="game-board"></div>
+
+    <div class="controls">
+      <button class="control-btn" id="start-btn">开始游戏</button>
+      <button class="control-btn" id="restart-btn">重新开始</button>
+      <button class="control-btn" id="mode-btn">模式切换</button>
+    </div>
+
+    <div class="leaderboard">
+      <h3>最佳记录</h3>
+      <div class="records">
+        <div class="record-item">关卡 1: <span id="record-1">-</span></div>
+        <div class="record-item">关卡 2: <span id="record-2">-</span></div>
+        <div class="record-item">关卡 3: <span id="record-3">-</span></div>
+        <div class="record-item">关卡 4: <span id="record-4">-</span></div>
+        <div class="record-item">关卡 5: <span id="record-5">-</span></div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay" style="display: none;">
+      <div class="modal">
+        <h2 id="modal-title"></h2>
+        <p id="modal-message"></p>
+        <div class="modal-stats">
+          <div>得分: <span id="final-score"></span></div>
+          <div>步数: <span id="final-moves"></span></div>
+          <div>用时: <span id="final-time"></span></div>
+        </div>
+        <div class="modal-buttons">
+          <button class="modal-btn" id="modal-next">下一关</button>
+          <button class="modal-btn" id="modal-retry">重试</button>
+          <button class="modal-btn" id="modal-home">返回主页</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="obstacle-alert" id="obstacle-alert" style="display: none;">
+      <span id="obstacle-message"></span>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
