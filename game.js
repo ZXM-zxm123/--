@@ -31,6 +31,7 @@ class Game {
     this.timerInterval = null;
     this.obstacleInterval = null;
     this.visionTimeout = null;
+    this.transientVisionFlipped = [];
   }
 
   createInitialState() {
@@ -253,18 +254,30 @@ class Game {
         break;
         
       case 'vision':
+        if (this.visionTimeout) {
+          clearTimeout(this.visionTimeout);
+          this.transientVisionFlipped.forEach(card => {
+            if (!card.isMatched) {
+              card.isFlipped = false;
+            }
+          });
+          this.transientVisionFlipped = [];
+        }
+        
         this.state.cards.forEach(c => {
           if (!c.isMatched && !c.isFlipped) {
             c.isFlipped = true;
+            this.transientVisionFlipped.push(c);
           }
         });
-        if (this.visionTimeout) clearTimeout(this.visionTimeout);
+        
         this.visionTimeout = setTimeout(() => {
-          this.state.cards.forEach(c => {
-            if (!c.isMatched && c.isFlipped && !this.flippedCards.includes(c)) {
-              c.isFlipped = false;
+          this.transientVisionFlipped.forEach(card => {
+            if (!card.isMatched) {
+              card.isFlipped = false;
             }
           });
+          this.transientVisionFlipped = [];
         }, 3000);
         break;
         
